@@ -1,20 +1,17 @@
-# Dhananjay Sharma — Portfolio
+# Dhananjay Sharma — personal portfolio
 
-A small, dependency-free static portfolio showcasing healthcare strategy, technology projects, and leadership.
+A dependency-free, responsive portfolio built in HTML, CSS and JavaScript. The site includes a portrait-led introduction, interactive career timeline, two-project scroll-snap showcase, illustrative Compass demo, project case studies, leadership experience and contact links.
 
 ## Run locally
-From this directory:
-```sh
-python3 -m http.server 8000
-```
-Open http://localhost:8000.
+
+Open `index.html` in a browser, or run `python3 -m http.server 8000` from this directory and visit `http://localhost:8000`.
 
 ## Deploy
-Import this repository into Vercel as an Other/static project. No build, environment variables, API keys, or database are required. The index, stylesheet, script and favicon are delivered directly.
 
-## Updating the site
-- Edit index.html for the biography, work, career timeline and community roles.
-- Edit script.js for project case studies and the illustrative Compass sample data.
-- Edit styles.css for the visual design.
+The main branch is connected to Vercel. No build step, backend, credentials, or live personal data are required. The Compass demonstration uses fictional sample data.
 
-The portfolio intentionally omits private contact information, medical details, confidential client-specific data, and live personal productivity information. Compass is an interactive illustrative demo, not a connection to a private application.
+The portrait was supplied by Dhananjay and optimized for web delivery. Research projects are grouped with college experience in the DTU chapter.
+
+## Editing
+
+Update the prose and chapter/project markup in `index.html`, the case-study and demo data in `script.js`, and the design in `styles.css`.

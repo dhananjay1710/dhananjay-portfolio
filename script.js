@@ -15,12 +15,89 @@ function closeMenu(){menu.setAttribute("aria-expanded","false");nav.classList.re
 menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")==="true";if(open)closeMenu();else{menu.setAttribute("aria-expanded","true");nav.classList.add("open");menu.querySelector("span").textContent="−"}});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeMenu()});
-const filters=[...document.querySelectorAll(".filter")],projects=[...document.querySelectorAll(".project")];
-filters.forEach(btn=>btn.addEventListener("click",()=>{filters.forEach(f=>{f.classList.toggle("active",f===btn);f.setAttribute("aria-pressed",String(f===btn))});let count=0;projects.forEach(p=>{const show=btn.dataset.filter==="all"||p.dataset.categories.split(" ").includes(btn.dataset.filter);p.hidden=!show;if(show){p.classList.remove("reveal-ready");count++}});document.querySelector(".filter-empty").hidden=!!count}));
+// Career chapter tabs: use one panel at a time after the page initializes.
+const journey=document.querySelector(".journey");
+const chapterTabs=[...document.querySelectorAll(".journey-nav [data-chapter]")];
+const chapterPanels=[...document.querySelectorAll(".journey-panel")];
+const chapterPrev=document.getElementById("journey-prev"),chapterNext=document.getElementById("journey-next");
+let chapterIndex=3;
+function selectChapter(index,focus=false){
+  if(index<0||index>=chapterTabs.length)return;
+  chapterIndex=index;
+  journey.style.setProperty("--progress",String(index/(chapterTabs.length-1)*100)+"%");
+  chapterTabs.forEach((tab,i)=>{
+    const selected=i===index;
+    tab.setAttribute("aria-selected",String(selected));
+    tab.tabIndex=selected?0:-1;
+    tab.classList.toggle("is-past",i<index);
+  });
+  chapterPanels.forEach(panel=>{panel.hidden=Number(panel.dataset.chapter)!==index});
+  chapterPrev.disabled=index===0;
+  chapterNext.disabled=index===chapterTabs.length-1;
+  if(focus)chapterTabs[index].focus();
+}
+journey.querySelector(".journey-nav").hidden=false;
+journey.querySelector(".journey-footer").hidden=false;
+journey.classList.add("is-ready");
+selectChapter(chapterIndex);
+chapterTabs.forEach((tab,i)=>{
+  tab.addEventListener("click",()=>selectChapter(i));
+  tab.addEventListener("keydown",event=>{
+    let next;
+    if(event.key==="ArrowRight")next=(i+1)%chapterTabs.length;
+    if(event.key==="ArrowLeft")next=(i-1+chapterTabs.length)%chapterTabs.length;
+    if(event.key==="Home")next=0;
+    if(event.key==="End")next=chapterTabs.length-1;
+    if(next!==undefined){event.preventDefault();selectChapter(next,true)}
+  });
+});
+chapterPrev.addEventListener("click",()=>selectChapter(chapterIndex-1));
+chapterNext.addEventListener("click",()=>selectChapter(chapterIndex+1));
+
+// Native scroll-snap carousel with gesture, direct selection, and previous/next controls.
+const track=document.getElementById("project-grid"),slides=[...track.querySelectorAll(".project")];
+const selectors=[...document.querySelectorAll(".project-selector")];
+const projectPrev=document.getElementById("project-prev"),projectNext=document.getElementById("project-next");
+const carouselStatus=document.getElementById("carousel-status");
+let currentSlide=0,scrollFrame=0;
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+function updateProjectIndex(index){
+  if(index<0||index>=slides.length)return;
+  currentSlide=index;
+  selectors.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===index)));
+  projectPrev.disabled=index===0;projectNext.disabled=index===slides.length-1;
+  const status=(index+1)+" / "+slides.length;
+  if(carouselStatus.textContent!==status)carouselStatus.textContent=status;
+}
+function slideOffset(slide){return slide.getBoundingClientRect().left-track.getBoundingClientRect().left+track.scrollLeft}
+function showProject(index){
+  if(index<0||index>=slides.length)return;
+  updateProjectIndex(index);
+  track.scrollTo({left:slideOffset(slides[index]),behavior:reduceMotion.matches?"auto":"smooth"});
+}
+track.classList.add("is-carousel");
+document.querySelector(".carousel-controls").hidden=false;
+updateProjectIndex(0);
+selectors.forEach((button,i)=>button.addEventListener("click",()=>showProject(i)));
+projectPrev.addEventListener("click",()=>showProject(currentSlide-1));
+projectNext.addEventListener("click",()=>showProject(currentSlide+1));
+track.addEventListener("scroll",()=>{
+  if(scrollFrame)return;
+  scrollFrame=requestAnimationFrame(()=>{
+    scrollFrame=0;
+    let closest=0,dist=Infinity;
+    slides.forEach((slide,i)=>{const d=Math.abs(slideOffset(slide)-track.scrollLeft);if(d<dist){dist=d;closest=i}});
+    updateProjectIndex(closest);
+  });
+},{passive:true});
+track.addEventListener("focusin",event=>{
+  const slide=event.target.closest(".project");
+  if(slide&&slides.includes(slide)&&slides.indexOf(slide)!==currentSlide)showProject(slides.indexOf(slide));
+});
+
 const tabs=[...document.querySelectorAll("[data-demo]")],panel=document.getElementById("demo-panel");
 function activateTab(tab,focus=false){tabs.forEach(t=>{const on=t===tab;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1});panel.setAttribute("aria-labelledby",tab.id);const d=demoData[tab.dataset.demo];panel.innerHTML='<div class="demo-heading"><div><small>'+d.label+'</small><strong>'+d.heading+'</strong></div><span>'+d.badge+'</span></div>'+d.rows.map((r,i)=>'<div class="demo-item"><i class="demo-status '+["green","amber","blue"][i]+'"></i><div><b>'+r[0]+'</b><small>'+r[1]+'</small></div><span>'+r[2]+'</span></div>').join("");if(focus)tab.focus()}
 tabs.forEach((tab,i)=>{tab.addEventListener("click",()=>activateTab(tab));tab.addEventListener("keydown",e=>{let ni=null;if(e.key==="ArrowRight")ni=(i+1)%tabs.length;if(e.key==="ArrowLeft")ni=(i-1+tabs.length)%tabs.length;if(e.key==="Home")ni=0;if(e.key==="End")ni=tabs.length-1;if(ni!==null){e.preventDefault();activateTab(tabs[ni],true)}})});
 const dialog=document.getElementById("case-dialog"),caseContent=document.getElementById("case-content");let previousFocus=null;
 document.querySelectorAll(".case-button").forEach(btn=>btn.addEventListener("click",()=>{const d=cases[btn.dataset.case];previousFocus=btn;caseContent.replaceChildren();let title=document.createElement("h2");title.id="case-title";title.textContent=d.title;caseContent.append(title);let lead=document.createElement("p");lead.className="case-lead";lead.textContent=d.lead;caseContent.append(lead);d.sections.forEach(([heading,body])=>{let h=document.createElement("h3");h.textContent=heading;let p=document.createElement("p");p.className="case-detail";p.textContent=body;caseContent.append(h,p)});if(d.link){let a=document.createElement("a");a.className="case-link";a.href=d.link;a.target="_blank";a.rel="noopener noreferrer";a.textContent=d.linkText;caseContent.append(a)}dialog.showModal();document.body.classList.add("modal-open");dialog.scrollTop=0;dialog.querySelector(".dialog-close").focus()}));
 dialog.querySelector(".dialog-close").addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});dialog.addEventListener("close",()=>{document.body.classList.remove("modal-open");previousFocus?.focus()});
-if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}})},{threshold:.08});document.querySelectorAll(".project,.timeline-row,.community-card").forEach(el=>{if(el.getBoundingClientRect().top>window.innerHeight+30){el.classList.add("reveal-ready");observer.observe(el)}})}
