@@ -15,13 +15,14 @@ function closeMenu(){menu.setAttribute("aria-expanded","false");nav.classList.re
 menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")==="true";if(open)closeMenu();else{menu.setAttribute("aria-expanded","true");nav.classList.add("open");menu.querySelector("span").textContent="−"}});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeMenu()});
-// Career chapter tabs: use one panel at a time after the page initializes.
+// The timeline is the site's main navigation. Native details remain usable without JS.
 const journey=document.querySelector(".journey");
 const chapterTabs=[...document.querySelectorAll(".journey-nav [data-chapter]")];
 const chapterPanels=[...document.querySelectorAll(".journey-panel")];
 const chapterPrev=document.getElementById("journey-prev"),chapterNext=document.getElementById("journey-next");
+const chapterHashes=["journey-dtu","journey-pharm","journey-mck","journey-hec"];
 let chapterIndex=3;
-function selectChapter(index,focus=false){
+function selectChapter(index,focus=false,updateHash=false){
   if(index<0||index>=chapterTabs.length)return;
   chapterIndex=index;
   journey.style.setProperty("--progress",String(index/(chapterTabs.length-1)*100)+"%");
@@ -34,66 +35,56 @@ function selectChapter(index,focus=false){
   chapterPanels.forEach(panel=>{panel.hidden=Number(panel.dataset.chapter)!==index});
   chapterPrev.disabled=index===0;
   chapterNext.disabled=index===chapterTabs.length-1;
+  if(updateHash)history.replaceState(null,"","#"+chapterHashes[index]);
   if(focus)chapterTabs[index].focus();
 }
 journey.querySelector(".journey-nav").hidden=false;
 journey.querySelector(".journey-footer").hidden=false;
 journey.classList.add("is-ready");
+function followHash(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(!target)return false;
+  const panel=target.closest(".journey-panel");
+  if(!panel)return false;
+  selectChapter(Number(panel.dataset.chapter));
+  let node=target;
+  while(node&&node!==panel){if(node.tagName==="DETAILS")node.open=true;node=node.parentElement}
+  return true;
+}
 selectChapter(chapterIndex);
+if(followHash())requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+window.addEventListener("hashchange",()=>{
+  if(followHash())requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+});
 chapterTabs.forEach((tab,i)=>{
-  tab.addEventListener("click",()=>selectChapter(i));
+  tab.addEventListener("click",()=>selectChapter(i,false,true));
   tab.addEventListener("keydown",event=>{
     let next;
     if(event.key==="ArrowRight")next=(i+1)%chapterTabs.length;
     if(event.key==="ArrowLeft")next=(i-1+chapterTabs.length)%chapterTabs.length;
     if(event.key==="Home")next=0;
     if(event.key==="End")next=chapterTabs.length-1;
-    if(next!==undefined){event.preventDefault();selectChapter(next,true)}
+    if(next!==undefined){event.preventDefault();selectChapter(next,true,true)}
   });
 });
-chapterPrev.addEventListener("click",()=>selectChapter(chapterIndex-1));
-chapterNext.addEventListener("click",()=>selectChapter(chapterIndex+1));
-
-// Native scroll-snap carousel with gesture, direct selection, and previous/next controls.
-const track=document.getElementById("project-grid"),slides=[...track.querySelectorAll(".project")];
-const selectors=[...document.querySelectorAll(".project-selector")];
-const projectPrev=document.getElementById("project-prev"),projectNext=document.getElementById("project-next");
-const carouselStatus=document.getElementById("carousel-status");
-let currentSlide=0,scrollFrame=0;
-const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
-function updateProjectIndex(index){
-  if(index<0||index>=slides.length)return;
-  currentSlide=index;
-  selectors.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===index)));
-  projectPrev.disabled=index===0;projectNext.disabled=index===slides.length-1;
-  const status=(index+1)+" / "+slides.length;
-  if(carouselStatus.textContent!==status)carouselStatus.textContent=status;
-}
-function slideOffset(slide){return slide.getBoundingClientRect().left-track.getBoundingClientRect().left+track.scrollLeft}
-function showProject(index){
-  if(index<0||index>=slides.length)return;
-  updateProjectIndex(index);
-  track.scrollTo({left:slideOffset(slides[index]),behavior:reduceMotion.matches?"auto":"smooth"});
-}
-track.classList.add("is-carousel");
-document.querySelector(".carousel-controls").hidden=false;
-updateProjectIndex(0);
-selectors.forEach((button,i)=>button.addEventListener("click",()=>showProject(i)));
-projectPrev.addEventListener("click",()=>showProject(currentSlide-1));
-projectNext.addEventListener("click",()=>showProject(currentSlide+1));
-track.addEventListener("scroll",()=>{
-  if(scrollFrame)return;
-  scrollFrame=requestAnimationFrame(()=>{
-    scrollFrame=0;
-    let closest=0,dist=Infinity;
-    slides.forEach((slide,i)=>{const d=Math.abs(slideOffset(slide)-track.scrollLeft);if(d<dist){dist=d;closest=i}});
-    updateProjectIndex(closest);
+function pageChapter(index){selectChapter(index,true,true);journey.querySelector(".journey-nav").scrollIntoView({block:"start"})}
+chapterPrev.addEventListener("click",()=>pageChapter(chapterIndex-1));
+chapterNext.addEventListener("click",()=>pageChapter(chapterIndex+1));
+// Deep links expand the right chapter even if another chapter was open.
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
+  link.addEventListener("click",event=>{
+    const hash=link.getAttribute("href");
+    if(hash===location.hash){
+      if(followHash())document.getElementById(hash.slice(1))?.scrollIntoView();
+    }
   });
-},{passive:true});
-track.addEventListener("focusin",event=>{
-  const slide=event.target.closest(".project");
-  if(slide&&slides.includes(slide)&&slides.indexOf(slide)!==currentSlide)showProject(slides.indexOf(slide));
 });
+document.querySelectorAll("[data-open-demo]").forEach(button=>button.addEventListener("click",()=>{
+  const demo=document.getElementById("compass-demo");
+  demo.open=true;
+  demo.scrollIntoView({block:"nearest"});
+  demo.querySelector("summary").focus({preventScroll:true});
+}));
 
 const tabs=[...document.querySelectorAll("[data-demo]")],panel=document.getElementById("demo-panel");
 function activateTab(tab,focus=false){tabs.forEach(t=>{const on=t===tab;t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1});panel.setAttribute("aria-labelledby",tab.id);const d=demoData[tab.dataset.demo];panel.innerHTML='<div class="demo-heading"><div><small>'+d.label+'</small><strong>'+d.heading+'</strong></div><span>'+d.badge+'</span></div>'+d.rows.map((r,i)=>'<div class="demo-item"><i class="demo-status '+["green","amber","blue"][i]+'"></i><div><b>'+r[0]+'</b><small>'+r[1]+'</small></div><span>'+r[2]+'</span></div>').join("");if(focus)tab.focus()}

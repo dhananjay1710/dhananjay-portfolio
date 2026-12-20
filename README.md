@@ -1,6 +1,6 @@
 # Dhananjay Sharma — personal portfolio
 
-A dependency-free, responsive portfolio built in HTML, CSS and JavaScript. The site includes a portrait-led introduction, interactive career timeline, two-project scroll-snap showcase, illustrative Compass demo, project case studies, leadership experience and contact links.
+A dependency-free responsive portfolio organized as an interactive career timeline. Each chapter contains a short overview and native expandable sections for achievements, projects, leadership and research. Deep links navigate directly to MBA projects and leadership; the project case studies and fictional Compass preview are optional.
 
 ## Run locally
 
@@ -8,10 +8,8 @@ Open `index.html` in a browser, or run `python3 -m http.server 8000` from this d
 
 ## Deploy
 
-The main branch is connected to Vercel. No build step, backend, credentials, or live personal data are required. The Compass demonstration uses fictional sample data.
+The main branch is connected to Vercel. No build step, backend, credentials, or live personal data are required. Compass uses fictional sample data and has no access to personal accounts. The Healthcare Club links to its public site; its private source code is not published.
 
-The portrait was supplied by Dhananjay and optimized for web delivery. Research projects are grouped with college experience in the DTU chapter.
+## Edit
 
-## Editing
-
-Update the prose and chapter/project markup in `index.html`, the case-study and demo data in `script.js`, and the design in `styles.css`.
+Content and chapter accordions are in `index.html`, timeline and case-study logic in `script.js`, and the visual design in `styles.css`.
