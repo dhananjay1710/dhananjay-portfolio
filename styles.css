@@ -153,7 +153,7 @@ details[open]>summary .topic-icon::after{transform:rotate(0)}
 .journey-direction:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
 .personal-section{padding-block:54px}
 .personal-section .section-heading{margin-bottom:20px}
-.personal-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;border-top:1px solid var(--line)}
+.personal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;border-top:1px solid var(--line)}
 .personal-grid>div{padding-top:18px}
 .personal-grid h3{font:400 24px/1.2 var(--serif);letter-spacing:-.04em;margin-bottom:8px}
 .personal-grid p{font-size:14px;color:var(--muted);max-width:505px;line-height:1.65}
