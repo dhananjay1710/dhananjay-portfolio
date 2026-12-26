@@ -163,6 +163,10 @@ details[open]>summary .topic-icon::after{transform:rotate(0)}
 .contact-panel h2{font-size:clamp(40px,4.6vw,55px)}
 .contact-panel h2 em{font-weight:400;color:#e2af8d}
 .contact-panel p:not(.section-kicker){font-size:14px;color:#c3d3c4;line-height:1.7;margin-top:14px;max-width:510px}
+.contact-details{display:flex;flex-wrap:wrap;gap:15px 28px;margin-top:22px;font-style:normal}
+.contact-details a{display:flex;flex-direction:column;gap:3px;color:#f6f5eb;font-size:14px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.contact-details a span{color:#c3d3c4;font-size:11px;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+.contact-details a:hover{text-decoration:underline;text-underline-offset:4px}
 .contact-actions{display:flex;flex-direction:column;gap:11px;min-width:200px}
 .button-light{background:#f7f5ee;color:var(--ink)}
 .button-light:hover{background:#f4d0b6}
