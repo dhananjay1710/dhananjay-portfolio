@@ -151,7 +151,13 @@ details[open]>summary .topic-icon::after{transform:rotate(0)}
 .journey-footer{display:flex;justify-content:space-between;margin-top:14px}
 .journey-direction{background:none;border:0;padding:9px 0;color:var(--green);font-size:12px;font-weight:650}
 .journey-direction:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
-.personal-section{padding-block:54px}
+.skills-section{padding-block:48px 30px}
+.skills-section .section-heading{margin-bottom:20px}
+.skills-section .section-heading>div{grid-column:1/-1}
+.credential-list{font-size:14px;line-height:1.6;color:var(--muted);padding-left:17px;margin:0}
+.credential-list li+li{margin-top:5px}
+.impact-list{margin-top:20px}
+.personal-section{padding-block:40px 54px}
 .personal-section .section-heading{margin-bottom:20px}
 .personal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;border-top:1px solid var(--line)}
 .personal-grid>div{padding-top:18px}
