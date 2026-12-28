@@ -10,8 +10,8 @@
   <meta property="og:type" content="website">
   <title>Dhananjay Sharma — Strategy, healthcare & technology</title>
   <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="script.js?v=4" defer></script>
   <noscript><style>@media(max-width:740px){.site-nav{display:flex;position:static;flex-wrap:wrap;justify-content:flex-end;box-shadow:none;padding:0;gap:5px}.site-nav a{padding:3px;font-size:11px}.site-nav .nav-cta{border:0;padding:3px}.menu-toggle{display:none}.nav-inner{height:auto;min-height:66px}}</style></noscript>
 </head>
 <body>
@@ -90,20 +90,31 @@
                     </div>
                     <details class="demo-disclosure" id="compass-demo">
                       <summary>Compass interactive preview <span>Fictional sample data</span><span class="topic-icon" aria-hidden="true"></span></summary>
-                      <div class="demo-body">            <div class="compass-preview" aria-label="Interactive demonstration with fictional data">
-              <div class="compass-tabs" role="tablist" aria-label="Compass demo">
-                <button role="tab" id="tab-plan" aria-selected="true" aria-controls="demo-panel" data-demo="plan">Today</button>
-                <button role="tab" id="tab-career" aria-selected="false" aria-controls="demo-panel" data-demo="career" tabindex="-1">Career</button>
-                <button role="tab" id="tab-network" aria-selected="false" aria-controls="demo-panel" data-demo="network" tabindex="-1">Network</button>
-              </div>
-              <div class="compass-demo" id="demo-panel" role="tabpanel" aria-labelledby="tab-plan" tabindex="0">
-                <div class="demo-heading"><div><small>Daily plan</small><strong>A focused day.</strong></div><span>3 priorities</span></div>
-                <div class="demo-item"><i class="demo-status green"></i><div><b>Review project goals</b><small>Focus block · 09:00</small></div><span>45m</span></div>
-                <div class="demo-item"><i class="demo-status amber"></i><div><b>Prepare for a meeting</b><small>Calendar · 11:30</small></div><span>30m</span></div>
-                <div class="demo-item"><i class="demo-status blue"></i><div><b>Follow up on applications</b><small>Career · 15:00</small></div><span>25m</span></div>
-              </div>
-            </div>
-</div>
+                      <div class="demo-body">
+                        <div class="compass-preview" aria-label="Compass interactive demonstration with fictional data">
+                          <aside class="compass-sidebar">
+                            <div class="compass-brand"><span class="compass-mark" aria-hidden="true">⌁</span><div><strong>Compass<span>.</span></strong><small>Personal workspace</small></div></div>
+                            <div class="compass-tabs" role="tablist" aria-label="Compass workspace">
+                              <button role="tab" id="tab-command" aria-selected="true" aria-controls="demo-panel" data-demo="command"><span aria-hidden="true">▦</span> Command Center</button>
+                              <button role="tab" id="tab-tasks" aria-selected="false" aria-controls="demo-panel" data-demo="tasks" tabindex="-1"><span aria-hidden="true">✓</span> All Tasks</button>
+                              <button role="tab" id="tab-plan" aria-selected="false" aria-controls="demo-panel" data-demo="plan" tabindex="-1"><span aria-hidden="true">▤</span> Daily Planner</button>
+                              <button role="tab" id="tab-projects" aria-selected="false" aria-controls="demo-panel" data-demo="projects" tabindex="-1"><span aria-hidden="true">▣</span> Projects</button>
+                              <button role="tab" id="tab-career" aria-selected="false" aria-controls="demo-panel" data-demo="career" tabindex="-1"><span aria-hidden="true">▧</span> Career Hub</button>
+                              <button role="tab" id="tab-network" aria-selected="false" aria-controls="demo-panel" data-demo="network" tabindex="-1"><span aria-hidden="true">♧</span> Network Hub</button>
+                            </div>
+                            <div class="compass-sidebar-footer"><span>DEMO WORKSPACE</span><b>Sample MBA workspace</b><button class="compass-reset" type="button" data-demo-reset>Reset demo ↻</button></div>
+                          </aside>
+                          <div class="compass-main">
+                            <div class="compass-top"><span><i></i> Interactive preview</span><span>Fictional data · no live accounts</span><button type="button" class="compass-reset compass-reset-mobile" data-demo-reset>Reset ↻</button></div>
+                            <div class="compass-demo" id="demo-panel" role="tabpanel" aria-labelledby="tab-command" tabindex="0">
+                              <div class="compass-heading"><h3>From thought to action.</h3><p>Capture a goal, review a proposed plan and approve your tasks.</p></div>
+                              <noscript><p>This interactive demonstration requires JavaScript.</p></noscript>
+                            </div>
+                            <p class="compass-privacy">This public demo uses simulated suggestions and fictional records. No live AI calls, messages or calendar changes.</p>
+                            <div id="compass-announcement" role="status" class="compass-sr"></div>
+                          </div>
+                        </div>
+                      </div>
                     </details>
                   </div>
                 </details>
